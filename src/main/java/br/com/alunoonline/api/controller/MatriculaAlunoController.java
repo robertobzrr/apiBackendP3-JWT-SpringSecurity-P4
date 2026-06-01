@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/matriculas")
 public class MatriculaAlunoController {
@@ -18,6 +20,12 @@ public class MatriculaAlunoController {
     @ResponseStatus(HttpStatus.CREATED)
     public void matricular(@RequestBody MatriculaAluno matriculaAluno) {
         matriculaAlunoService.matricular(matriculaAluno);
+    }
+
+    @GetMapping
+    @ResponseStatus(HttpStatus.OK)
+    public List<MatriculaAluno> buscarTodasMatriculas() {
+        return matriculaAlunoService.buscarTodasMatriculas();
     }
 
     @PatchMapping("/trancar/{id}")

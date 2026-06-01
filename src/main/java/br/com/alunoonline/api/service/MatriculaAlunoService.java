@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 public class MatriculaAlunoService {
 
@@ -20,6 +22,10 @@ public class MatriculaAlunoService {
     public void matricular(MatriculaAluno matriculaAluno) {
         matriculaAluno.setStatus(MatriculaStatusEnum.MATRICULADO);
         matriculaAlunoRepository.save(matriculaAluno);
+    }
+
+    public List<MatriculaAluno> buscarTodasMatriculas() {
+        return matriculaAlunoRepository.findAll();
     }
 
     public void trancarMatricula(Long id) {

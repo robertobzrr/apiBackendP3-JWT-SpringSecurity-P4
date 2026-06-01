@@ -159,6 +159,10 @@ Authorization: Bearer {{token}}
   }
 }
 
+### Listar todas as matrículas
+GET {{host}}/matriculas
+Authorization: Bearer {{token}}
+
 ### Atualizar notas (status vira APROVADO/REPROVADO se média >= 7)
 PATCH {{host}}/matriculas/atualizar-notas/1
 Content-Type: application/json
