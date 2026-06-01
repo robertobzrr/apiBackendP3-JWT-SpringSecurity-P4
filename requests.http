@@ -1,0 +1,174 @@
+### ============================================================
+### Backend P4 Prova - Exemplos de requisições
+### Use o HTTP Client do IntelliJ ou a extensão "REST Client" do VS Code.
+### Rode o "Login" para capturar o token automaticamente nas demais.
+### ============================================================
+
+@host = http://localhost:8080
+
+### 1) Cadastrar usuário (público)
+POST {{host}}/cadastros
+Content-Type: application/json
+
+{
+  "login": "roberto",
+  "senha": "123456"
+}
+
+### 2) Login -> captura o token JWT na variável {{token}}
+POST {{host}}/login
+Content-Type: application/json
+
+{
+  "login": "roberto",
+  "senha": "123456"
+}
+
+> {%
+    client.global.set("token", response.body.tokenJWT);
+%}
+
+### ============================================================
+### ALUNOS
+### ============================================================
+
+### Criar aluno
+POST {{host}}/alunos
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeCompleto": "Maria Silva",
+  "email": "maria@email.com",
+  "cpf": "123.456.789-00"
+}
+
+### Listar todos os alunos
+GET {{host}}/alunos
+Authorization: Bearer {{token}}
+
+### Buscar aluno por id
+GET {{host}}/alunos/1
+Authorization: Bearer {{token}}
+
+### Atualizar aluno
+PUT {{host}}/alunos/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeCompleto": "Maria Silva Santos",
+  "email": "maria.santos@email.com",
+  "cpf": "123.456.789-00"
+}
+
+### Deletar aluno
+DELETE {{host}}/alunos/1
+Authorization: Bearer {{token}}
+
+### ============================================================
+### PROFESSORES
+### ============================================================
+
+### Criar professor
+POST {{host}}/professores
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeProfessor": "Carlos Pereira",
+  "email": "carlos@email.com",
+  "cpf": "987.654.321-00"
+}
+
+### Listar todos os professores
+GET {{host}}/professores
+Authorization: Bearer {{token}}
+
+### Buscar professor por id
+GET {{host}}/professores/1
+Authorization: Bearer {{token}}
+
+### Atualizar professor
+PUT {{host}}/professores/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeProfessor": "Carlos Pereira Lima",
+  "email": "carlos.lima@email.com",
+  "cpf": "987.654.321-00"
+}
+
+### Deletar professor
+DELETE {{host}}/professores/1
+Authorization: Bearer {{token}}
+
+### ============================================================
+### DISCIPLINAS  (professor opcional, referencia um professor existente)
+### ============================================================
+
+### Criar disciplina
+POST {{host}}/disciplinas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeDisciplina": "Programação IV",
+  "professor": {
+    "id": 1
+  }
+}
+
+### Listar todas as disciplinas
+GET {{host}}/disciplinas
+Authorization: Bearer {{token}}
+
+### Buscar disciplina por id
+GET {{host}}/disciplinas/1
+Authorization: Bearer {{token}}
+
+### Atualizar disciplina
+PUT {{host}}/disciplinas/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nomeDisciplina": "Programação IV - Backend"
+}
+
+### Deletar disciplina
+DELETE {{host}}/disciplinas/1
+Authorization: Bearer {{token}}
+
+### ============================================================
+### MATRÍCULAS  (referencia aluno e disciplina existentes)
+### ============================================================
+
+### Matricular aluno (status vira MATRICULADO automaticamente)
+POST {{host}}/matriculas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "aluno": {
+    "id": 1
+  },
+  "disciplina": {
+    "id": 1
+  }
+}
+
+### Atualizar notas (status vira APROVADO/REPROVADO se média >= 7)
+PATCH {{host}}/matriculas/atualizar-notas/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nota1": 8.0,
+  "nota2": 7.5
+}
+
+### Trancar matrícula (só funciona se estiver MATRICULADO)
+PATCH {{host}}/matriculas/trancar/1
+Authorization: Bearer {{token}}
